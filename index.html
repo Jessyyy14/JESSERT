@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessert | Every bite, a Jessert delight.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FFFBF5;
+            --beige: #F7E7CE;
+            --light-brown: #C69B7B;
+            --dark-brown: #5F4B32;
+            --accent: #E8C4B8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Quicksand', sans-serif; background-color: var(--cream); color: var(--dark-brown); scroll-behavior: smooth; }
+
+        /* Header */
+        header { text-align: center; padding: 40px 20px; background: white; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--light-brown); margin-bottom: 5px; }
+        .slogan { font-style: italic; color: var(--dark-brown); letter-spacing: 1px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 60px 20px; background: var(--beige); margin: 20px; border-radius: 30px; }
+        .hero h1 { font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 1.8rem; }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        
+        .btn { padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: 0.3s; border: none; cursor: pointer; display: inline-block; }
+        .btn-wa { background: #25D366; color: white; }
+        .btn-ig { background: #E1306C; color: white; }
+        .btn-cart { background: var(--light-brown); color: white; width: 100%; margin-top: 10px; }
+        .btn-buy { background: var(--dark-brown); color: white; width: 100%; margin-top: 10px; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        /* Menu Section */
+        .section-title { text-align: center; margin: 40px 0; font-family: 'Playfair Display', serif; font-size: 2rem; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 10%; max-width: 1200px; margin: 0 auto; }
+        
+        .menu-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s; position: relative; }
+        .menu-card:hover { transform: translateY(-10px); }
+        .menu-img { width: 100%; height: 250px; object-fit: cover; cursor: pointer; }
+        .menu-content { padding: 20px; }
+        .price { font-weight: 700; color: var(--light-brown); font-size: 1.2rem; }
+
+        /* Floating Cart */
+        #cart-status { position: fixed; bottom: 20px; right: 20px; background: var(--dark-brown); color: white; padding: 15px 25px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); cursor: pointer; display: none; z-index: 1000; animation: slideIn 0.5s; }
+
+        /* Modal / Detail */
+        .modal { display: none; position: fixed; z-index: 2000; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: white; padding: 30px; border-radius: 20px; max-width: 500px; width: 100%; position: relative; text-align: center; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; }
+
+        /* How to Order */
+        .how-to { background: var(--beige); margin: 50px 0; padding: 60px 20px; text-align: center; }
+        .steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; margin-top: 30px; }
+        .step { flex: 1; min-width: 200px; }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px; background: white; border-top: 1px solid var(--beige); }
+        .love { color: #e74c3c; }
+
+        @keyframes slideIn { from { transform: translateY(100px); } to { transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .menu-grid { padding: 0 20px; }
+            .logo { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Jessert</div>
+        <p class="slogan">“Every bite, a Jessert delight.”</p>
+    </header>
+
+    <section class="hero">
+        <h1>Dessert sederhana dengan rasa yang selalu bikin bahagia.</h1>
+        <div class="hero-btns">
+            <a href="https://wa.me/628119778066" class="btn btn-wa">Order via WhatsApp</a>
+            <a href="https://instagram.com/jes.sert" class="btn btn-ig">Order via Instagram</a>
+        </div>
+    </section>
+
+    <h2 class="section-title">Our Signature Menu</h2>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80" alt="Cheesecuit" class="menu-img" onclick="showDetail('Cheesecuit', 'Dessert creamy berbasis cheese dan biskuit dengan berbagai varian rasa: Original, Chocolate, & Matcha.')">
+            <div class="menu-content">
+                <h3>Cheesecuit</h3>
+                <p class="price">Rp25.000</p>
+                <button class="btn btn-cart" onclick="addToCart('Cheesecuit', 25000)">Tambah ke Keranjang</button>
+                <button class="btn btn-buy" onclick="buyNow('Cheesecuit', 25000)">Beli Sekarang</button>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1590080876351-941da357bde6?auto=format&fit=crop&w=500&q=80" alt="Banana Pudding" class="menu-img" onclick="showDetail('Banana Pudding', 'Pudding lembut dengan irisan pisang segar dan lapisan cream manis yang lumer.')">
+            <div class="menu-content">
+                <h3>Banana Pudding</h3>
+                <p class="price">Rp25.000</p>
+                <button class="btn btn-cart" onclick="addToCart('Banana Pudding', 25000)">Tambah ke Keranjang</button>
+                <button class="btn btn-buy" onclick="buyNow('Banana Pudding', 25000)">Beli Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-status" onclick="checkout()">
+        🛒 <span id="cart-count">0</span> Item | Checkout (WA)
+    </div>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc" style="margin: 20px 0;"></p>
+            <p class="price">Rp25.000</p>
+        </div>
+    </div>
+
+    <section class="how-to">
+        <h2 class="section-title">How to Order</h2>
+        <div class="steps">
+            <div class="step"><h3>1. Pilih</h3><p>Pilih menu favoritmu</p></div>
+            <div class="step"><h3>2. Klik</h3><p>Tambah ke keranjang atau beli sekarang</p></div>
+            <div class="step"><h3>3. Chat</h3><p>Selesaikan pesanan via WA/IG</p></div>
+            <div class="step"><h3>4. Nikmati</h3><p>Pesanan dikirim ke alamatmu</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>WhatsApp: 08119778066 | Instagram: @jes.sert</p>
+        <p>📍 Jakarta</p>
+        <p class="footer-note" style="margin-top: 20px;">Made with love by Jessert <span class="love">💕</span></p>
+    </footer>
+
+    <script>
+        let cart = [];
+        const waNumber = "628119778066";
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCartUI();
+            alert(name + " ditambahkan ke keranjang!");
+        }
+
+        function updateCartUI() {
+            const status = document.getElementById('cart-status');
+            const count = document.getElementById('cart-count');
+            if(cart.length > 0) {
+                status.style.display = 'block';
+                count.innerText = cart.length;
+            }
+        }
+
+        function checkout() {
+            if(cart.length === 0) return;
+            
+            let itemsText = "";
+            let total = 0;
+            
+            // Mengelompokkan item yang sama
+            const summary = cart.reduce((acc, curr) => {
+                acc[curr.name] = (acc[curr.name] || 0) + 1;
+                return acc;
+            }, {});
+
+            for (const [name, qty] of Object.entries(summary)) {
+                itemsText += `- ${name} (${qty}x)\n`;
+                total += (qty * 25000);
+            }
+
+            const message = `Halo Jessert! Saya mau order:\n\n${itemsText}\nTotal: Rp${total.toLocaleString('id-ID')}\n\nMohon diproses ya!`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function buyNow(name, price) {
+            const message = `Halo Jessert! Saya mau langsung beli:\n- ${name} (1x)\n\nTotal: Rp25.000\n\nMohon diproses ya!`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function showDetail(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        // Close modal if clicked outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('detailModal')) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
